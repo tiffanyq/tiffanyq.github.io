@@ -185,6 +185,7 @@ function showPreview(i) {
   if (box.dataset.i !== String(i)) {
     box.dataset.i = i;
     box.classList.remove("video-on");
+    box.style.setProperty("--ratio", `${p.width} / ${p.height}`);
     box.innerHTML = `<img src="${p.image}" alt="${esc(p.alt || p.title)}" decoding="async"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>`;
     const title = p.link
       ? `<a class="project-link" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)}<span aria-hidden="true">&nbsp;↗</span></a>`
