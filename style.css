@@ -5,6 +5,7 @@
   --turquoise: #40E0D0;
   --purple: #7A49A6;
   --wash: 0.8;
+  --marquee-h: 36px;
 }
 
 * { box-sizing: border-box; }
@@ -45,6 +46,32 @@ a { color: inherit; }
   position: absolute;
   inset: 0;
   background: rgba(255, 255, 255, var(--wash));
+}
+
+/* Marquee */
+
+#marquee {
+  height: var(--marquee-h);
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--purple);
+  color: #fff;
+  font: 700 20px/var(--marquee-h) var(--font);
+}
+#marquee-text img {
+  display: inline-block;
+  vertical-align: bottom; /* bottom align the bear */
+}
+#marquee-text {
+  display: inline-block;
+  animation: marquee 60s linear infinite; /* duration set in script.js */
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #marquee-text { animation: none; }
 }
 
 /* Hand-lettered images -> text */
@@ -252,6 +279,7 @@ a { color: inherit; }
 #feed figure.video-on video { display: block; }
 #feed figcaption { padding-top: 12px; font: 700 16px/1.35 var(--font); }
 #feed .description { display: block; margin-top: 4px; font-weight: 400; }
+#thank-you-footer { display: none; }
 
 /* Desktop / >700px */
 
@@ -259,7 +287,7 @@ a { color: inherit; }
   #body-container {
     --col: max(400px, (100cqw - 128px) / 3); /* left column width */
     position: relative;
-    height: 100vh;
+    height: calc(100vh - var(--marquee-h));
     overflow: hidden;
   }
 
@@ -308,7 +336,7 @@ a { color: inherit; }
   #tab-container,
   #large-preview-container { width: 100%; max-width: 800px; }
   #large-preview-container { margin: auto 0; }
-  #preview-img { --preview-h: min(500px, 100vh - 306px); }
+  #preview-img { --preview-h: min(500px, 100vh - 306px - var(--marquee-h)); }
 
 }
 
@@ -330,6 +358,8 @@ a { color: inherit; }
   #tab-list,
   #browser-container { display: none; }
   #feed { display: grid; }
+  #thank-you-footer { display: block; width: 75cqw; margin: 64px auto 0; }
+  #thank-you-footer img { width: 100%; height: auto; }
 
   #more-info-box { font-size: 16px; }
 }

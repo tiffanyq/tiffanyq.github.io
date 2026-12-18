@@ -17,6 +17,7 @@ addEventListener("load", () => {
 
 document.addEventListener("DOMContentLoaded", async () => {
   setUpBackground();
+  fillMarquee();
   setUpMoreInfo();
   const res = await fetch("content.json");
   projects = (await res.json()).projects;
@@ -28,6 +29,28 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 const isPhone = () => document.body.clientWidth <= 700;
+
+/* Marquee */
+
+const MARQUEE_TEXT = "THANK YOU FOR OPENING ANOTHER BROWSER TAB <3";
+const MARQUEE_SPEED = 16; // px per second
+
+function fillMarquee() {
+  const copies = document.querySelectorAll(".marquee-copy");
+  const gap = "&nbsp;".repeat(8);
+  const phrase = `${esc(MARQUEE_TEXT)}${gap}<img src="assets/bear-marquee.png" width="44" height="32" alt="">${gap}`;
+  copies[0].innerHTML = phrase;
+  const html = phrase.repeat(Math.ceil(innerWidth / copies[0].offsetWidth));
+  copies.forEach((copy) => (copy.innerHTML = html));
+  $("marquee-text").style.animationDuration = copies[0].offsetWidth / MARQUEE_SPEED + "s";
+}
+
+let marqueeWidth = innerWidth;
+addEventListener("resize", () => {
+  if (innerWidth <= marqueeWidth) return; // update upon resize
+  marqueeWidth = innerWidth;
+  fillMarquee();
+});
 
 /* Riso crossfade */
 
