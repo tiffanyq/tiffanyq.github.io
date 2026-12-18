@@ -206,9 +206,10 @@ a { color: inherit; }
 #preview-img.video-on video { display: block; }
 
 #preview-title {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
   padding-top: 32px;
   font: 700 20px/1.35 var(--font);
 }
