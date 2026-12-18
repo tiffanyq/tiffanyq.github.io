@@ -1,93 +1,66 @@
 <!DOCTYPE html>
+<html lang="en">
   <head>
+    <meta charset="utf-8">
     <title>Another Browser Tab</title>
+    <meta name="description" content="The creative technology practice of Tiffany Quon, exploring the intersection of the mundane and technology to understand how it shapes our sense of self.">
     <meta property="og:title" content="Another Browser Tab">
-    <meta property="og:description" content="Creative practice portfolio">
+    <meta property="og:description" content="The creative technology practice of Tiffany Quon, exploring the intersection of the mundane and technology to understand how it shapes our sense of self.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://anotherbrowsertab.com/">
+    <meta property="og:image" content="https://anotherbrowsertab.com/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="another browser tab, hand-lettered in black ink on a soft pink and blue riso background">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link href="style.css" rel="stylesheet">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Jost:ital,wght@0,100..900;1,100..900&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Mozilla+Text:wght@200..700&display=swap" rel="stylesheet">
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
   </head>
   <body>
+    <div id="background" aria-hidden="true"></div>
     <div id="body-container">
-        <img id="about-img" src="about.png" alt="Hand-lettered text: Another Browser Tab explores the intersection of the mundane and technology to understand how technology shapes our sense of self.">
-        <div id="social-links">
-          <a href="https://anotherbrowsertab.substack.com/" target="_blank">Substack</a>&nbsp;&nbsp;&nbsp; <a href="https://www.instagram.com/anotherbrowsertab" target="_blank">Instagram</a>
+      <h1 id="title-logo"><img src="assets/lettering/title.png" width="165" height="122" alt="Another Browser Tab"></h1>
+      <div id="about-summary"><img src="assets/lettering/explores.png" width="307" height="112" alt="Explores the intersection of the mundane and technology to understand how it shapes our sense of self."></div>
+      <div id="creative-practice-summary">
+        <img src="assets/lettering/creative-practice.png" width="240" height="80" alt="Is the creative practice of Tiffany Quon.">
+        <a id="tiffany-quon" href="https://tiffanyquon.com" target="_blank" rel="noopener" aria-label="Tiffany Quon"></a>
+      </div>
+      <div id="more-info-content" role="dialog" aria-modal="true" aria-label="About" hidden>
+        <div id="more-info-box">
+          <button id="more-info-close" type="button" aria-label="Close">&times;</button>
+          <p>I am a writer, artist, and product manager exploring how digital interfaces mediate identity.</p>
+          <p>Adding your dream city to your weather app, hoping that person views your story, refreshing your inbox for that one email—our online actions force us to admit our desires with startling clarity. I am fascinated by how the shape of these interactions shape who we become.</p>
+          <p>My creative technology practice is pop songs in webpage form: timeless feelings expressed through hyperspecific digital moments. Through browser-based work, I examine, honour, and interrogate the medium I was raised in.</p>
+          <p>As a product manager for Google Maps Street View and Immersive View, I work with emerging graphics technologies to build next-gen visual experiences to help people understand the world at scale.</p>
+          <p>I hold a BASc in Engineering Physics from the University of British Columbia. I am pursuing a MA in Interactive Media Arts at New York University (expected 2027).</p>
+          <br/>
+          <p><em>Background image: flowers in Golden Gate Park, San Francisco, CA.</em></p>
         </div>
-        <div id="projects-container">
-            <div id="project-columns">
-              <section class="project-section">
-                <h2>Love letters to the internet</h2>
-                <ul>
-                  <li> <a href="https://tiffanyq.github.io/seven-day-soulmate" target=_"blank">2026: Seven Day Soulmate</a> - you have seven days to choose your soulmate. Who will it be?</li>
-                  <li> <a href="https://tiffanyq.github.io/dating" target=_"blank">2025: Dating Personality Quiz</a> - how will you meet the love of your life?</li>
-                  <li><a href="https://tiffanyq.github.io/details" target=_"blank">2024: Details Of Your Life Quiz</a> - can people guess the minutiae of your life?</li>
-                  <li><a href="https://tiffanyq.github.io/email" target=_"blank">2023: The Email Of Your Dreams</a> - hope you get the email (or complete absence of email) you're looking for!</li>
-                  <li><a href="https://tiffanyq.github.io/beach" target=_"blank">2022: Long Scrolls On The Beach</a> - take a virtual scroll down the beach</li>
-                  <li><a href="https://www.hugsfromlightningbugs.com" target=_"blank">2021: Hugs from Lightning Bugs</a> - get 1,000 hugs from 10,000 lighting bugs, as stated in Fireflies by Owl City</li>
-                  <li><a href="https://tiffanyq.github.io/sendit" target=_"blank">2020: Sendit</a> - leveraging your laptop as one big upside down card</li>
-                </ul>
-              </section>
-              <section class="project-section">
-                <h2>Digitizing analog experiences</h2>
-                <ul>
-                  <li><a href="https://tiffanyq.github.io/dreams/" target="_blank">Hallucination as Grounding</a> - drawing parallels between LLMs and dreams</li>
-                  <li><a href="https://tiffanyq.github.io/catch-your-bus/" target="_blank">Catch Your Bus</a> - why am I late for reasons completely within my control?</li>
-                  <li><a href="http://tiffanyq.github.io/automatic-sink" target="_blank">Automatic Sink</a> - why isn't the faucet turning on? Is it me? Is it the faucet?</li>
-                  <li>Passage of time:
-                    <a href="https://tiffanyq.github.io/sunrise" target="_blank">Sunrise</a>, 
-                    <a href="https://tiffanyq.github.io/sunset/" target="_blank">Sunset</a>, 
-                    <a href="https://tiffanyq.github.io/this-wont-last-forever/" target="_blank">This Won't Last Forever</a> - my relationship with time evolving as my memories collapse into each other
-                  </li>
-                  <li><a href="https://www.oceanorlaptopfan.com/" target="_blank">Ocean Or Laptop Fan? Quiz</a> - why does the ocean remind me of my LAPTOP FAN?!</li>
-                  <li><a href="https://tiffanyq.github.io/physicalvirtualthankyoucard/" target="_blank">Physical Virtual Thank You Card</a> - a physical card with all its steps digitized</li>
-                  <li>Pillar: painted a pillar <a href="https://www.instagram.com/p/B3m8uspHvXb/" target="_blank">IRL</a> and <a href="https://tiffanyq.github.io/pillar/" target="_blank">in cyberspace</a></li>
-                  <li><a href="https://tiffanyq.github.io/commute/" target="_blank">Commute</a> - some scenery for my virtual commutes between pages</li>
-                </ul>
-              </section>
-              <section class="project-section">
-                <h2>Capturing online feelings</h2>
-                <ul>
-                    <li><a href="https://sorryicantrightnownotimebigdeadlineonthegrind.com/" target="_blank">Sorry I can't right now no time big deadline on the grind</a> - no time to even describe this, my bad!</li>
-                    <li><a href="https://tiffanyq.github.io/hope-he-sees-this/" target="_blank">He's just some guy / Hope he sees this / How dare he post?</a> - the romance of social media surveillance</li>
-                    <li><a href="https://tiffanyq.github.io/thats-enough-touching-grass-for-today/" target="_blank">That's enough touching grass for today!</a> - can you be terminally offline?</li>
-                    <li><a href="https://tiffanyq.github.io/video-call/" target="_blank">Video Call</a> - how do we place so much trust in our UI to be correct?</li>
-                    <li><a href="https://www.instagram.com/p/Cqgf6rov5K-/" target="_blank">No YOU Hang Up!</a> - what if we got rid of the "end call" button?</li>
-                    <li><a href="https://github.com/tiffanyq/2020-messenger-wrapped" target="_blank">Messenger Wrapped</a> - Spotify Wrapped for your Facebook Messenger data</li>
-                    <li><a href="https://tiffanyq.github.io/close-this-tab/" target="_blank">Give the gift of less: here's a tab you can close</a></li>
-                    <li><a href="https://www.instagram.com/p/CcLzu9ivwBu/" target="_blank">Unpack Me</a> - the intimacy of unwrapping an error message down to its core</li>
-                    <li>Hand lettering: 
-                      <a href="https://www.instagram.com/p/CaFfL4kJ_Xa/" target="_blank">Thank you for sharing your screen with me</a>, 
-                      <a href="https://www.instagram.com/p/Cv8PfoPSp8E/" target="_blank">I'll loop into infinity if that's what you want</a>, 
-                      <a href="https://www.instagram.com/p/CwGF9ulRt1o/" target="_blank">I'll give you the world...just click through</a>, 
-                      <a href="https://www.instagram.com/p/ChGZhCvpQd1/" target="_blank">Let's iterate over the possibilities</a>, 
-                      <a href="https://www.instagram.com/p/CaQx_rhrcsY/" target="_blank">In person or pixels I'll be there</a>
-                    </li>
-                    <li><a href="https://www.instagram.com/p/B_3olnjglZd/" target="_blank">I'm Your Phone And I Love You (AR Filter)</a> - things a friend can say but are scary for your phone to say</li>
-                    <li><a href="https://www.instagram.com/p/B_N3G2SA3TK/" target="_blank">Social Media Is My Diary</a> - using my IG bio as a public diary</li>
-                  </ul>
-              </section>
-              <section class="project-section">
-                <h2>Additional</h2>
-                <ul>
-                  <li><a href="https://anotherbrowsertab.substack.com/" target="_blank">25 essays</a> on concepts I learned during my Engineering Physics degree and how they shaped how I think about life</li>
-                  <li><a href="https://www.instagram.com/p/B9zmBwuAQZz/?img_index=1" target="_blank">Afterimage:</a> move through space to find who was there before you</li>
-                  <li><a href="https://www.instagram.com/p/CHg8WF-goFk/" target="_blank">Through Time And Space:</a> I made a yearbook for my UBC Engineering Physics class</li>
-                  <li><a href="https://tiffanyq.github.io/robot-summer-game/" target="_blank">Robot Summer Game:</a> captures the summer I spent in the UBC Engineering Physics robot project lab</li>       
-                  <li><a href="https://www.instagram.com/p/BnCO73ngmcc/" target="_blank">Robot Lab Mural:</a> in front of that robot project lab</li>
-                  <li><a href="https://www.instagram.com/p/B9znleNnSUy/" target="_blank">Before I Graduate:</a> commission for public art installation at UBC</li>
-                  <li><a href="https://www.instagram.com/p/BxBB1PTHH5D/" target="_blank">In This Classroom:</a> documented classes held in the same lecture hall for a spring term</li>
-                  <li><a href="https://www.youtube.com/watch?v=1FTKS-dXC2o" target="_blank">Rain-Activated Art:</a> received 250,000+ views on Facebook, featured in media outlets including CBC.</li>
-                </ul>
-              </section>
-            </div>
+      </div>
+      <a id="substack" class="lettered-link" href="https://anotherbrowsertab.substack.com/" target="_blank" rel="noopener"><img src="assets/lettering/substack.png" width="86" height="32" alt="Substack"></a>
+      <a id="instagram" class="lettered-link" href="https://www.instagram.com/anotherbrowsertab" target="_blank" rel="noopener"><img src="assets/lettering/instagram.png" width="100" height="32" alt="Instagram"></a>
+      <button id="more-info" class="lettered-link" type="button" aria-haspopup="dialog"><img src="assets/lettering/more-info.png" width="88" height="32" alt="More info"></button>
+      <div id="tab-list">
+        <div id="tab-list-scroll-bar" aria-hidden="true"><i></i></div>
+        <ol id="tab-list-items"></ol>
+      </div>
+      <div id="browser-container">
+        <div id="tab-container" aria-hidden="true">
+          <div id="tabs"></div>
+          <div id="scroll-bar"><i></i></div>
         </div>
-        <img id="bottom-img" src="thankyou.jpg" alt="Thank you for sharing my screen with me">
-        <p class="italicize">Thank you for sharing my screen with me <3 (2022)</p>
+        <div id="large-preview-container">
+          <div id="preview-img"></div>
+          <div id="preview-title"></div>
+          <div id="preview-description"></div>
+        </div>
+      </div>
+      <div id="feed"></div>
     </div>
   </body>
 </html>
