@@ -212,10 +212,21 @@ function fraction(el, axis) {
   return max > 0 ? (axis === "x" ? el.scrollLeft : el.scrollTop) / max : 0;
 }
 
+// .no-scroll / .at-end turn off the fade that hints at more content
+function markEnds(el, noScroll, atEnd) {
+  el.classList.toggle("no-scroll", noScroll);
+  el.classList.toggle("at-end", atEnd);
+}
+function updateModalFade() {
+  const box = $("more-info-box");
+  markEnds(box, box.scrollHeight <= box.clientHeight + 2, box.scrollTop + box.clientHeight >= box.scrollHeight - 4);
+}
+
 function updateScrollBars() {
   const tabs = $("tabs"), bar = $("scroll-bar").firstElementChild;
   bar.style.width = (tabs.clientWidth / tabs.scrollWidth) * 100 + "%";
   bar.style.left = (tabs.scrollLeft / tabs.scrollWidth) * 100 + "%";
+  markEnds($("tab-container"), tabs.scrollWidth <= tabs.clientWidth + 2, tabs.scrollLeft + tabs.clientWidth >= tabs.scrollWidth - 4);
 
   const list = $("tab-list-items"), wrap = $("tab-list"), thumb = $("tab-list-scroll-bar").firstElementChild;
   wrap.classList.toggle("no-scroll", list.scrollHeight <= list.clientHeight + 2);
@@ -236,11 +247,13 @@ document.addEventListener("scroll", (e) => {
     const other = t.id === "tabs" ? $("tab-list-items") : $("tabs");
     if (t.id === "tabs") other.scrollTop = f * (other.scrollHeight - other.clientHeight);
     else other.scrollLeft = f * (other.scrollWidth - other.clientWidth);
+  } else if (t.id === "more-info-box") {
+    updateModalFade();
   } else if (isPhone()) {
     setRiso(fraction(document.scrollingElement, "y"));
   }
 }, true);
-addEventListener("resize", updateScrollBars);
+addEventListener("resize", () => { updateScrollBars(); updateModalFade(); });
 
 /* load animated thumbnail versions */
 
@@ -294,7 +307,7 @@ function buildFeed() {
 
 function setUpMoreInfo() {
   const modal = $("more-info-content"), opener = $("more-info"), close = $("more-info-close");
-  const open = () => { modal.hidden = false; close.focus(); };
+  const open = () => { modal.hidden = false; close.focus(); updateModalFade(); };
   const shut = () => { modal.hidden = true; opener.focus(); };
   opener.addEventListener("click", open);
   close.addEventListener("click", shut);

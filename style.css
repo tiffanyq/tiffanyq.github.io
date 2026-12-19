@@ -52,6 +52,7 @@ a { color: inherit; }
 
 #marquee {
   height: var(--marquee-h);
+  padding-left: 32px; /* offset the thank you */
   overflow: hidden;
   white-space: nowrap;
   background: var(--purple);
@@ -257,11 +258,24 @@ a { color: inherit; }
   max-height: calc(100% - 40px);
   overflow: auto;
   overscroll-behavior: contain;
-  padding: clamp(52px, 8cqw, 64px) clamp(24px, 7cqw, 64px) clamp(36px, 7cqw, 56px);
+  --pad-b: clamp(36px, 7cqw, 56px);
+  padding: clamp(52px, 8cqw, 64px) clamp(24px, 7cqw, 64px) var(--pad-b);
   background: #fff;
   font: 400 16px/1.5 var(--font);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
 }
+#more-info-box::after {
+  content: "";
+  display: block;
+  position: sticky;
+  bottom: calc(-1 * var(--pad-b));
+  height: calc(48px + var(--pad-b));
+  margin-top: calc(-48px - var(--pad-b));
+  background: linear-gradient(rgba(255, 255, 255, 0), #fff 48px);
+  pointer-events: none;
+}
+#more-info-box.at-end::after,
+#more-info-box.no-scroll::after { opacity: 0; }
 #more-info-box p { margin: 0 0 1em; }
 #more-info-box p:last-of-type { margin: 0; }
 #more-info-box ::selection { background: var(--turquoise); }
@@ -327,6 +341,12 @@ a { color: inherit; }
     mask: linear-gradient(#000 calc(100% - 48px), transparent);
   }
   #tab-list-items::-webkit-scrollbar { display: none; }
+  #tabs {
+    -webkit-mask: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+    mask: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+  }
+  #tab-container.at-end #tabs,
+  #tab-container.no-scroll #tabs { -webkit-mask: none; mask: none; }
   #tab-list.at-end #tab-list-items,
   #tab-list.no-scroll #tab-list-items { -webkit-mask: none; mask: none; }
   #tab-list-scroll-bar { position: absolute; left: -16px; top: 0; bottom: 0; width: 4px; }
