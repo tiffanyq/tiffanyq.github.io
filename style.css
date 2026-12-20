@@ -394,4 +394,6 @@ a { color: inherit; }
   #feed { display: grid; }
   #thank-you-footer { display: block; width: 75cqw; margin: 64px auto 0; }
   #thank-you-footer img { width: 100%; height: auto; }
+
+  #more-info-box { font-size: 14px; }
 }
