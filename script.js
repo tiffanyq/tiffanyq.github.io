@@ -12,6 +12,7 @@ addEventListener("load", () => {
   pageLoaded = true;
   showPreview(hovered ?? selected);
   loadOtherRisoLayers();
+  startRiso();
   startAnimatedThumbnails();
 });
 
@@ -64,42 +65,49 @@ function setUpBackground() {
   bg.innerHTML = Array.from({ length: RISO_SETS }, () => '<div class="layer"></div>').join("") + '<div class="wash"></div>';
   document.documentElement.style.setProperty("--wash", WASH);
   bg.children[0].style.backgroundImage = `url(${risoUrl(0)})`; // load first reso
-  setRiso(0);
+  paintRiso(0);
 }
 
 function loadOtherRisoLayers() {
   [...$("background").querySelectorAll(".layer")].forEach((layer, i) => (layer.style.backgroundImage = `url(${risoUrl(i)})`));
 }
 
-function paintRiso(fraction) {
-  const layers = $("background").querySelectorAll(".layer");
-  const position = fraction * (layers.length - 1);
-  const below = Math.floor(position);
-  layers.forEach((layer, i) => (layer.style.opacity = i <= below ? 1 : i === below + 1 ? position - below : 0));
+// the riso loops through the ink sets forever; scrolling speeds it up
+const RISO_SECONDS = 8; // time to fade from one ink set to the next
+const SCROLL_BOOST = 3; // ink sets added by scrolling from one end to the other (also the most that can queue up)
+const RISO_MAX_SPEED = 2; // most ink sets per second added by scrolling
+let risoNow = 0; // 0 to RISO_SETS, then wraps around
+let risoBoost = 0; // ink sets still to add from scrolling
+
+function paintRiso(position) {
+  const current = Math.floor(position), mix = position - current;
+  $("background").querySelectorAll(".layer").forEach((layer, i) => {
+    let opacity = i === current ? 1 : i === current + 1 ? mix : 0;
+    // last set back to the first: the first sits underneath, so fade the last one out
+    if (current === RISO_SETS - 1) opacity = i === current ? 1 - mix : i === 0 ? 1 : 0;
+    layer.style.opacity = opacity;
+  });
 }
 
-// scrolling sets the riso directly; hovering glides to it
-let risoNow = 0, risoTarget = 0, risoFrame = null;
-const clamp01 = (f) => Math.max(0, Math.min(1, f));
-
-function setRiso(fraction) {
-  cancelAnimationFrame(risoFrame);
-  risoFrame = null;
-  risoNow = risoTarget = clamp01(fraction);
-  paintRiso(risoNow);
-}
-
-function glideRiso(fraction) {
-  if (reduceMotion) return setRiso(fraction);
-  risoTarget = clamp01(fraction);
-  if (risoFrame) return;
-  const step = () => {
-    risoNow += (risoTarget - risoNow) * 0.15; // adjust hover glide speed here
-    if (Math.abs(risoTarget - risoNow) < 0.001) risoNow = risoTarget;
-    paintRiso(risoNow);
-    risoFrame = risoNow === risoTarget ? null : requestAnimationFrame(step);
+function startRiso() {
+  let last = performance.now(), painted = risoNow;
+  const step = (now) => {
+    const seconds = Math.min(0.1, Math.max(0, now - last) / 1000); // no jump after the tab was hidden
+    last = now;
+    const boost = Math.min(risoBoost * (1 - Math.exp(-2 * seconds)), RISO_MAX_SPEED * seconds);
+    risoBoost -= boost;
+    risoNow = (risoNow + boost + (reduceMotion ? 0 : seconds / RISO_SECONDS)) % RISO_SETS;
+    if (Math.abs(risoNow - painted) > 0.003) paintRiso((painted = risoNow));
+    requestAnimationFrame(step);
   };
-  risoFrame = requestAnimationFrame(step);
+  requestAnimationFrame(step);
+}
+
+// scrolling either way moves the loop forward
+const scrollSeen = new Map();
+function boostRiso(el, f) {
+  risoBoost = Math.min(SCROLL_BOOST, risoBoost + Math.abs(f - (scrollSeen.get(el) ?? 0)) * SCROLL_BOOST);
+  scrollSeen.set(el, f);
 }
 
 /* desktop list */
@@ -163,9 +171,14 @@ document.addEventListener("mouseover", (e) => {
   hovered = i;
   document.querySelectorAll("#tab-list-items button, .tab").forEach((el) => el.classList.toggle("hover", +el.dataset.i === i));
   showPreview(i ?? selected);
-  if (Date.now() - lastScroll < 300) return; // scrolling moves items under the cursor; let scroll lead
-  if (i !== null) glideRiso(i / Math.max(1, projects.length - 1));
-  else if (!e.target.closest("#tabs, #tab-list")) glideRiso(fraction($("tabs"), "x"));
+});
+
+// leaving the window from a tab or list item ends the hover too
+document.documentElement.addEventListener("mouseleave", () => {
+  if (hovered === null) return;
+  hovered = null;
+  document.querySelectorAll("#tab-list-items button, .tab").forEach((el) => el.classList.remove("hover"));
+  showPreview(selected);
 });
 
 document.addEventListener("wheel", (e) => {
@@ -206,7 +219,7 @@ function showPreview(i) {
 
 /* synchronize scrolling between background, list, tabs */
 
-let syncLock = 0, lastScroll = 0;
+let syncLock = 0;
 function fraction(el, axis) {
   const max = axis === "x" ? el.scrollWidth - el.clientWidth : el.scrollHeight - el.clientHeight;
   return max > 0 ? (axis === "x" ? el.scrollLeft : el.scrollTop) / max : 0;
@@ -239,18 +252,18 @@ document.addEventListener("scroll", (e) => {
   const t = e.target;
   if (t.id === "tabs" || t.id === "tab-list-items") {
     const f = fraction(t, t.id === "tabs" ? "x" : "y");
-    lastScroll = Date.now();
-    setRiso(f);
+    boostRiso(t, f);
     updateScrollBars();
     if (Date.now() - syncLock < 250) return; // synchronize scroll bars
     syncLock = Date.now();
     const other = t.id === "tabs" ? $("tab-list-items") : $("tabs");
+    scrollSeen.set(other, f); // the synced scroll shouldn't count twice
     if (t.id === "tabs") other.scrollTop = f * (other.scrollHeight - other.clientHeight);
     else other.scrollLeft = f * (other.scrollWidth - other.clientWidth);
   } else if (t.id === "more-info-box") {
     updateModalFade();
   } else if (isPhone()) {
-    setRiso(fraction(document.scrollingElement, "y"));
+    boostRiso(t, fraction(document.scrollingElement, "y"));
   }
 }, true);
 addEventListener("resize", () => { updateScrollBars(); updateModalFade(); });

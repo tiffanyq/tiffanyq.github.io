@@ -55,16 +55,18 @@
       "alt": "Five hand-drawn diagrams and comics from the essay series, with captions such as \"Digitizing analog signals\", \"Intermediate value theorem\" and \"Fourier transforms give you precise information, but then you still need to act\"."
     },
     {
-      "title": "What are the details of your life?",
-      "year": "2024",
-      "link": "https://anotherbrowsertab.com/details/",
-      "description": "Can people guess the minutiae of your life?<br><br>The 2024 edition of my annual Valentine's Day series of love letters to the internet.",
-      "image": "assets/projects/04.webp",
-      "imageSmall": "assets/projects/04-800.webp",
-      "thumbnail": "assets/projects/thumbs/04.webp",
-      "width": 1330,
-      "height": 1000,
-      "alt": "Quiz page on a lavender background: a photo of a dim room with a strip of light, and the prompt \"good morning. it's a work day! you wake up to your alarm, which was set to:\" with the answers 7:00am and 7:14am."
+      "title": "Microwava",
+      "year": "2026",
+      "link": "https://microwava.onrender.com/",
+      "description": "The social network for what you get done while the microwave runs.",
+      "image": "assets/projects/41.webp",
+      "imageSmall": "assets/projects/41-800.webp",
+      "thumbnail": "assets/projects/thumbs/41.webp",
+      "video": "assets/projects/41.mp4",
+      "animatedThumbnail": "assets/projects/thumbs/41-a.webp",
+      "width": 732,
+      "height": 718,
+      "alt": "Microwava app on a phone: a hand-drawn microwave counting down from 0:35 with stats for things done, pace and steps, above a map of a kitchen with a dashed orange path between spots such as the fridge, dishwasher and cabinet."
     },
     {
       "title": "Sorry I can't right now no time big deadline on the grind",
@@ -117,6 +119,18 @@
       "width": 1335,
       "height": 1000,
       "alt": "A blurry, pixelated photo of an office with the text \"It's 2:03pm, on the cusp of 2:04pm. You finally locate the meeting room…\" and a pink slider labelled Hallucination, from None to Most."
+    },
+    {
+      "title": "What are the details of your life?",
+      "year": "2024",
+      "link": "https://anotherbrowsertab.com/details/",
+      "description": "Can people guess the minutiae of your life?<br><br>The 2024 edition of my annual Valentine's Day series of love letters to the internet.",
+      "image": "assets/projects/04.webp",
+      "imageSmall": "assets/projects/04-800.webp",
+      "thumbnail": "assets/projects/thumbs/04.webp",
+      "width": 1330,
+      "height": 1000,
+      "alt": "Quiz page on a lavender background: a photo of a dim room with a strip of light, and the prompt \"good morning. it's a work day! you wake up to your alarm, which was set to:\" with the answers 7:00am and 7:14am."
     },
     {
       "title": "Hope you get the email of your dreams",
